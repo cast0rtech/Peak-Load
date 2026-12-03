@@ -11,6 +11,9 @@ janitza_messstellen_*.csv
 *.png
 *.jpg
 *.jpeg
+*.jfif
 *.svg
 .env
 .env.*
+
+!public/castortech-logo.jfif
