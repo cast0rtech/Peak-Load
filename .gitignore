@@ -1,0 +1,16 @@
+node_modules/
+dist/
+__pycache__/
+.venv/
+data/
+*.sqlite3
+*.db
+*.csv
+!devices_sample.csv
+janitza_messstellen_*.csv
+*.png
+*.jpg
+*.jpeg
+*.svg
+.env
+.env.*
