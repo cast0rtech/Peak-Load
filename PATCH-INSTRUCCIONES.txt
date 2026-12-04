@@ -1,0 +1,11 @@
+SPITZENLAST - PATCH PARA WINDOWS PORTABLE
+
+APLICAR ACTUALIZACION
+1. Extrae el contenido de este ZIP directamente dentro de la carpeta Spitzenlast existente, junto a Spitzenlast.exe.
+2. Ejecuta apply_patch.bat.
+3. El actualizador espera a que cierres la aplicacion si sigue abierta.
+4. Copia solo los archivos del frontend y vuelve a iniciar Spitzenlast.
+
+La carpeta data no se modifica. Se conservan el CSV, posiciones de pines,
+planos, ajustes e historial SQLite. Este parche requiere una instalacion
+portable creada con Spitzenlast.exe y la carpeta _internal.

@@ -33,3 +33,9 @@ COMPILACIÓN
 El paquete fue generado con build_portable.bat. La compilación requiere
 Node.js, Python y PyInstaller en el ordenador de desarrollo; el PC de destino
 no necesita esas herramientas.
+
+ACTUALIZAR UNA INSTALACIÓN PORTABLE EXISTENTE
+Usa release/Spitzenlast-Patch.zip para actualizar solo la interfaz. Extrae su
+contenido en la carpeta donde está Spitzenlast.exe y ejecuta apply_patch.bat.
+El actualizador espera a que cierres la aplicación, reemplaza los archivos de
+interfaz y vuelve a iniciarla. La carpeta data no se modifica.

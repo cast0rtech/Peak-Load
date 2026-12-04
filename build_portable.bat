@@ -17,6 +17,8 @@ copy /Y devices_sample.csv release\Spitzenlast\devices_sample.csv >nul
 if errorlevel 1 goto :failed
 copy /Y allow_firewall.bat release\Spitzenlast\allow_firewall.bat >nul
 if errorlevel 1 goto :failed
+python make_patch.py dist release\Spitzenlast-Patch.zip
+if errorlevel 1 goto :failed
 echo Creating portable ZIP...
 if exist release\Spitzenlast-Portable.zip del /Q release\Spitzenlast-Portable.zip
 tar -a -c -f release\Spitzenlast-Portable.zip -C release Spitzenlast
@@ -24,6 +26,7 @@ if errorlevel 1 goto :failed
 echo.
 echo Portable build ready: %CD%\release\Spitzenlast\Spitzenlast.exe
 echo Portable archive: %CD%\release\Spitzenlast-Portable.zip
+echo Frontend patch: %CD%\release\Spitzenlast-Patch.zip
 echo Copy the complete Spitzenlast folder to the Windows PC and run the EXE.
 pause
 exit /b 0
