@@ -11,6 +11,8 @@ Aplicación local y self-hosted para monitorizar analizadores Janitza UMG 96RM-E
 3. Arranca con `start.bat`.
 4. Abre la URL `Local` desde el propio equipo o la URL `Network` impresa por `start.bat` desde otro ordenador de la LAN. Se usa el puerto 5555 o el siguiente disponible hasta 5565.
 
+También hay una versión portable en Windows: extrae `release/Spitzenlast-Portable.zip` y ejecuta `Spitzenlast/Spitzenlast.exe`. No requiere instalar Python ni Node.js en el PC de destino; el archivo completo está en la carpeta `release`. La carpeta `data` se crea junto al ejecutable en el primer inicio. Para reconstruir el paquete desde el código fuente, ejecuta `build_portable.bat` en un equipo con Node.js, Python y PyInstaller.
+
 La preparación inicial descarga paquetes. Para un entorno aislado, prepara los paquetes/ruedas en un equipo con acceso y cópialos al equipo de operación. El servicio escucha en todas las interfaces IPv4, empezando por el puerto **5555** (selecciona automáticamente el siguiente puerto libre hasta 5565 si está ocupado). Desde otros equipos usa la URL `Network` que imprime el script y permite ese puerto TCP entrante en el perfil privado del Firewall de Windows. No hay autenticación: limita el acceso a una LAN de confianza. Las conexiones Modbus salientes usan el puerto de cada contador (502 por defecto).
 
 ### Uso
@@ -45,6 +47,8 @@ Local, self-hosted monitoring for Janitza UMG 96RM-E analyzers over Modbus TCP. 
 2. Prepare dependencies once with `setup.bat`. Alternatively, run `npm install`, `python -m pip install -r requirements.txt`, and `npm run build`.
 3. Start the app with `start.bat`.
 4. Open the `Local` URL on the server PC, or use the `Network` URL printed by `start.bat` from another LAN computer. It uses port 5555 or the next free port up to 5565.
+
+A portable Windows package is also available at `release/Spitzenlast-Portable.zip`. Extract it and run `Spitzenlast/Spitzenlast.exe`; the target PC does not need Python or Node.js installed. The `data` folder is created next to the executable on first launch. To rebuild the package from source, run `build_portable.bat` on a development PC with Node.js, Python, and PyInstaller installed.
 
 Initial setup downloads packages. For an isolated environment, prepare the packages/wheels on a connected computer and copy them to the operations host. The service binds to all IPv4 interfaces, starting at port **5555** (it automatically picks the next free port up to 5565 if needed). From other PCs, use the `Network` URL printed by the script and allow that inbound TCP port in Windows Firewall on the Private profile. There is no authentication, so restrict access to a trusted LAN. Outbound Modbus connections use each meter's configured port (502 by default).
 

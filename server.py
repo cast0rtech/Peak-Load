@@ -1,5 +1,6 @@
 """Local FastAPI collector for Janitza UMG 96RM-E. Read-only Modbus FC03."""
 import asyncio, csv, io, json, math, sqlite3, struct
+import sys
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -10,7 +11,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from pymodbus.client import AsyncModbusTcpClient
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
+RESOURCE_ROOT=Path(getattr(sys,'_MEIPASS',ROOT))
 DB_PATH=ROOT/'data'/'ems.sqlite3'; DEVICES_PATH=ROOT/'data'/'devices.json'; ACTIVE_CSV=ROOT/'data'/'devices_active.csv'; SETTINGS_PATH=ROOT/'data'/'settings.json'
 DEFAULT_DEVICES=[
  # Safe placeholders only; site-specific meter addresses belong in local CSV/data files.
@@ -30,7 +32,7 @@ with connect_db() as c:
 if DEVICES_PATH.exists(): devices=json.loads(DEVICES_PATH.read_text(encoding='utf-8'))
 else:
  # Import the supplied plant CSV on first launch; the included example follows the requested schema.
- source=ROOT/'devices_sample.csv'; devices=DEFAULT_DEVICES
+ source=RESOURCE_ROOT/'devices_sample.csv'; devices=DEFAULT_DEVICES
  if source.exists():
   with source.open(encoding='utf-8-sig',newline='') as f: text=f.read()
   delimiter=';' if text.splitlines()[0].count(';')>text.splitlines()[0].count(',') else ','
@@ -167,7 +169,7 @@ async def websocket(ws:WebSocket):
   while True: await ws.receive_text()
  except WebSocketDisconnect: clients.discard(ws)
 
-dist=ROOT/'dist'
+dist=RESOURCE_ROOT/'dist'
 if dist.exists(): app.mount('/',StaticFiles(directory=dist,html=True),name='ui')
 else:
  @app.get('/')
