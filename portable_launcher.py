@@ -1,5 +1,6 @@
 """Windows portable entry point: serves the bundled UI and opens a browser."""
 import socket
+import ipaddress
 import threading
 import time
 import webbrowser
@@ -19,13 +20,26 @@ def choose_port() -> int:
     raise RuntimeError("No hay puertos libres entre 5555 y 5565.")
 
 
-def lan_ip() -> str:
+def lan_ips() -> list[str]:
+    addresses = set()
+    try:
+        for item in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ip = item[4][0]
+            parsed = ipaddress.ip_address(ip)
+            if not parsed.is_loopback and not parsed.is_link_local:
+                addresses.add(ip)
+    except OSError:
+        pass
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         try:
             sock.connect(("192.0.2.1", 80))
-            return sock.getsockname()[0]
+            ip = sock.getsockname()[0]
+            parsed = ipaddress.ip_address(ip)
+            if not parsed.is_loopback and not parsed.is_link_local:
+                addresses.add(ip)
         except OSError:
-            return "<IP-DE-ESTE-PC>"
+            pass
+    return sorted(addresses)
 
 
 def main() -> None:
@@ -33,7 +47,14 @@ def main() -> None:
     url = f"http://127.0.0.1:{port}"
     print("Spitzenlast EMS portable está iniciado.")
     print(f"Local:   {url}")
-    print(f"Red LAN: http://{lan_ip()}:{port}")
+    ips = lan_ips()
+    if ips:
+        for ip in ips:
+            print(f"Desde otro PC: http://{ip}:{port}")
+    else:
+        print("No pude detectar la IP LAN; ejecuta ipconfig en este PC.")
+    print(f"Puerto TCP usado: {port} (5555-5565)")
+    print("Si otro PC no conecta, ejecuta allow_firewall.bat como administrador.")
     print("Cierra esta ventana para detener el servidor.")
     threading.Thread(target=lambda: (time.sleep(1.2), webbrowser.open(url)), daemon=True).start()
     uvicorn.run(server.app, host="0.0.0.0", port=port, log_level="info")

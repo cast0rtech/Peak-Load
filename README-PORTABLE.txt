@@ -7,9 +7,17 @@ INICIO
 4. Cierra la ventana de consola para detener la aplicación.
 
 La aplicación selecciona automáticamente un puerto libre entre 5555 y 5565.
-Para conectarte desde otro ordenador de la red, usa la IP de este PC y el
-puerto mostrado. Puede ser necesario permitir Spitzenlast en el Firewall de
-Windows para redes privadas.
+Para conectarte desde otro ordenador, abre una de las direcciones "Desde otro
+PC" mostradas por la consola (por ejemplo, http://10.62.0.12:5555). No uses
+localhost ni 127.0.0.1 en el otro ordenador: esas direcciones apuntan al propio
+equipo cliente.
+
+Si la conexión falla, en el PC que ejecuta Spitzenlast haz clic derecho en
+allow_firewall.bat y selecciona "Ejecutar como administrador". Esto permite
+solo a Spitzenlast recibir TCP en los puertos 5555-5565 cuando la red de
+Windows está marcada como Privada. Reinicia la aplicación y usa la URL de la
+consola. Ambos PC deben estar en la misma LAN; redes Wi-Fi de invitados pueden
+bloquear la comunicación entre dispositivos.
 
 CONFIGURACIÓN
 El primer inicio crea la carpeta data junto al ejecutable. Sube tu CSV de

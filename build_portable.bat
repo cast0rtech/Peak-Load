@@ -15,6 +15,8 @@ copy /Y README-PORTABLE.txt release\Spitzenlast\README-PORTABLE.txt >nul
 if errorlevel 1 goto :failed
 copy /Y devices_sample.csv release\Spitzenlast\devices_sample.csv >nul
 if errorlevel 1 goto :failed
+copy /Y allow_firewall.bat release\Spitzenlast\allow_firewall.bat >nul
+if errorlevel 1 goto :failed
 echo Creating portable ZIP...
 if exist release\Spitzenlast-Portable.zip del /Q release\Spitzenlast-Portable.zip
 tar -a -c -f release\Spitzenlast-Portable.zip -C release Spitzenlast
