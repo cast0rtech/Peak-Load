@@ -13,6 +13,8 @@ Aplicación local y self-hosted para monitorizar analizadores Janitza UMG 96RM-E
 
 También hay una versión portable en Windows: extrae `release/Spitzenlast-Portable.zip` y ejecuta `Spitzenlast/Spitzenlast.exe`. No requiere instalar Python ni Node.js en el PC de destino; el archivo completo está en la carpeta `release`. La carpeta `data` se crea junto al ejecutable en el primer inicio. Para reconstruir el paquete desde el código fuente, ejecuta `build_portable.bat` en un equipo con Node.js, Python y PyInstaller. El mismo proceso genera `release/Spitzenlast-Patch.zip` para actualizar instalaciones portables existentes: extrae el parche junto a `Spitzenlast.exe` y ejecuta `apply_patch.bat`; `data` se conserva.
 
+Para instalar una actualización en otro PC sin extraer manualmente el parche, compila `release/Spitzenlast-Update-Installer.exe` con `build_update_installer.bat`, copia ese único EXE al PC destino, ejecútalo y elige la carpeta portable de Spitzenlast. El instalador empaqueta el parche y conserva los datos locales.
+
 La preparación inicial descarga paquetes. Para un entorno aislado, prepara los paquetes/ruedas en un equipo con acceso y cópialos al equipo de operación. El servicio escucha en todas las interfaces IPv4, empezando por el puerto **5555** (selecciona automáticamente el siguiente puerto libre hasta 5565 si está ocupado). Desde otros equipos usa la URL `Network` que imprime el script y permite ese puerto TCP entrante en el perfil privado del Firewall de Windows. No hay autenticación: limita el acceso a una LAN de confianza. Las conexiones Modbus salientes usan el puerto de cada contador (502 por defecto).
 
 ### Uso
@@ -51,6 +53,8 @@ Local, self-hosted monitoring for Janitza UMG 96RM-E analyzers over Modbus TCP. 
 A portable Windows package is also available at `release/Spitzenlast-Portable.zip`. Extract it and run `Spitzenlast/Spitzenlast.exe`; the target PC does not need Python or Node.js installed. The `data` folder is created next to the executable on first launch. To rebuild the package from source, run `build_portable.bat` on a development PC with Node.js, Python, and PyInstaller installed.
 
 The same build creates `release/Spitzenlast-Patch.zip` for existing portable installs. Extract it next to `Spitzenlast.exe` and run `apply_patch.bat`; it waits for the app to close, updates only frontend files, preserves `data`, and restarts Spitzenlast.
+
+To update a different PC without manually extracting the patch, run `build_update_installer.bat` and transfer the standalone `release/Spitzenlast-Update-Installer.exe`. It includes the patch, lets the user select the portable app folder, preserves local data, and restarts Spitzenlast after updating.
 
 The console prints usable `Desde otro PC` URLs for LAN clients. If a client cannot connect, run `allow_firewall.bat` as administrator on the server PC, restart Spitzenlast, and use the printed URL. The firewall rule allows only this executable on TCP ports 5555–5565 and only on the Windows Private profile. Both PCs must share a LAN that permits client-to-client traffic; guest Wi-Fi may isolate devices.
 

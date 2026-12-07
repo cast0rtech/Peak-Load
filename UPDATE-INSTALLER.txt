@@ -1,0 +1,14 @@
+SPITZENLAST - UPDATE INSTALLER FOR WINDOWS
+
+Copy Spitzenlast-Update-Installer.exe to the Windows PC that runs the
+portable Spitzenlast app (USB drive or trusted LAN share), then open it. Choose the folder containing
+Spitzenlast.exe (or its parent folder) and select "Update installieren".
+
+If Spitzenlast is running, close its app window; the installer waits until it
+stops. It then updates the frontend files only and starts the app again. The
+data folder is left unchanged, including meter configuration, floor plans,
+settings and SQLite history.
+
+If Windows denies write access, run the installer as administrator. The
+installer is self-contained and does not require Python or Node.js on the
+target PC. It updates portable installations only.
